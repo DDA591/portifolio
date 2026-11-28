@@ -1,1430 +1,2870 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Local e Meta Tags -->
-    <title>Clau Estética | Studio de Estética Facial e Corporal na Ponte Rasa, Zona Leste SP</title>
-    <meta name="description" content="Studio de Estética na Ponte Rasa, Zona Leste SP. Especialista em Limpeza de Pele, Laserterapia, Toxina Botulínica, Preenchimento Labial, Bioestimulador de Colágeno, SKINBOOSTER e procedimentos corporais. Agende seu horário!">
-    <meta name="keywords" content="Studio de Estética Ponte Rasa, Estética Facial Ponte Rasa, Limpeza de Pele Ponte Rasa, Laserterapia, Drenagem Linfática, Microagulhamento, SKINBOOSTER, Massagem Modeladora, Toxina Botulínica, Preenchimento Labial, Bioestimulador de Colágeno, Studio de Beleza Zona Leste, Esteticista Ponte Rasa, Tratamentos Faciais São Paulo, Cuidados com a Pele Zona Leste, Clínica de Estética Ponte Rasa, Estética Avançada Zona Leste, Clau Estética">
-    <meta name="author" content="Clau Estética">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://clauestetica.com.br/">
-    <meta property="og:title" content="Clau Estética | Cuidado Facial e Corporal Premium na Ponte Rasa">
-    <meta property="og:description" content="Sua pele merece esse cuidado exclusivo. Tratamentos faciais e corporais personalizados na Zona Leste de São Paulo.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80">
-
-    <!-- Fonts Google & Font Awesome -->
+    <title>Davi — Sites para pequenos negócios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <style>
-        /* RESET & BASE STYLES */
-        *, *::before, *::after {
+        /* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+        :root {
+            color-scheme: light dark;
+            --accent: #2563eb;
+            --accent-contrast: #ffffff;
+            --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --text: #14171f;
+            --text-muted: #5b6472;
+            --border: rgba(20, 23, 31, 0.10);
+            --radius: 10px;
+            --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+            --space: 16px;
+            --success: #0a7a35;
+            --danger: #c0262d;
+            --warning: #8a5300;
+        }
+
+        /* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+        @media (prefers-color-scheme: dark) {
+            :root:where(:not([data-theme="light"])) {
+                --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+                --bg: #101318;
+                --surface: #181c23;
+                --text: #eef1f6;
+                --text-muted: #9aa4b2;
+                --border: rgba(238, 241, 246, 0.12);
+                --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+                --success: #4ade80;
+                --danger: #f87171;
+                --warning: #fbbf24;
+            }
+        }
+
+        :root:where([data-theme="dark"]) {
+            color-scheme: dark;
+            --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+            --bg: #101318;
+            --surface: #181c23;
+            --text: #eef1f6;
+            --text-muted: #9aa4b2;
+            --border: rgba(238, 241, 246, 0.12);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --success: #4ade80;
+            --danger: #f87171;
+            --warning: #fbbf24;
+        }
+
+        :root:where([data-theme="light"]) {
+            color-scheme: light;
+        }
+
+        /* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+        :root {
+            --background: var(--bg);
+            --foreground: var(--text);
+            --card: var(--surface);
+            --card-foreground: var(--text);
+            --popover: var(--surface);
+            --popover-foreground: var(--text);
+            --primary: var(--accent);
+            --primary-foreground: var(--accent-contrast);
+            --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+            --secondary-foreground: var(--text);
+            --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+            --muted-foreground: var(--text-muted);
+            --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+            --color-accent-foreground: var(--text);
+            --destructive: var(--danger);
+            --input: var(--border);
+            --ring: var(--accent);
+        }
+
+        * {
             box-sizing: border-box;
+        }
+
+        /* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+        *,
+        ::before,
+        ::after,
+        ::backdrop {
+            margin: 0;
+            padding: 0;
+            border: 0 solid;
+        }
+
+        /* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+        [hidden]:where(:not([hidden="until-found"])) {
+            display: none !important;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+
+        b,
+        strong {
+            font-weight: bolder;
+        }
+
+        ol,
+        ul,
+        menu {
+            list-style: none;
+        }
+
+        svg,
+        video,
+        canvas,
+        iframe {
+            display: block;
+            vertical-align: middle;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            color: inherit;
+            background-color: transparent;
+            border-radius: 0;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px;
+        }
+
+        html,
+        body {
             margin: 0;
             padding: 0;
         }
 
-        :root {
-            --bege-claro: #F5F1E8;
-            --bege-medio: #E7DDCD;
-            --dourado-principal: #C8A96B;
-            --dourado-escuro: #A8843E;
-            --branco: #FFFFFF;
-            --grafite: #2E2E2E;
-            --whatsapp-green: #25D366;
-            --whatsapp-green-hover: #1ebc57;
-            --font-title: 'Bebas Neue', sans-serif;
-            --font-body: 'Montserrat', sans-serif;
-            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
         body {
-            font-family: var(--font-body);
-            color: var(--grafite);
-            background-color: var(--bege-claro);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-title);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 400;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: var(--transition-smooth);
-        }
-
-        ul {
-            list-style: none;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
 
         img {
             max-width: 100%;
+            display: block;
+        }
+
+        .shell-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .shell-section {
+            padding: calc(var(--space) * 2) 0;
+        }
+
+        .shell-grid {
+            display: grid;
+            gap: var(--space);
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .shell-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: var(--space);
+        }
+
+        .shell-footer {
+            padding: 24px 0 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .shell-hero {
+            padding: calc(var(--space) * 3) 0 calc(var(--space) * 2);
+        }
+
+        .shell-hero h1 {
+            font-size: clamp(26px, 4vw, 40px);
+            line-height: 1.15;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+
+        .shell-hero p {
+            color: var(--text-muted);
+            max-width: 60ch;
+            margin: 0;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: var(--space);
+        }
+
+        .kpi {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi .kpi-value {
+            font-size: clamp(22px, 2.3vw, 28px);
+            font-weight: 650;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi .kpi-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .kpi .kpi-delta {
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .kpi .kpi-delta.up {
+            color: var(--success);
+        }
+
+        .kpi .kpi-delta.down {
+            color: var(--danger);
+        }
+
+        table.shell-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        table.shell-table th {
+            text-align: left;
+            font-size: 11.5px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        table.shell-table th,
+        table.shell-table td {
+            padding: 9px 12px 9px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table.shell-table td.num,
+        table.shell-table th.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        table.shell-table tbody tr:hover {
+            background: color-mix(in srgb, var(--accent) 6%, transparent);
+        }
+
+        .chart-box {
+            width: 100%;
+            min-height: 220px;
+        }
+
+        .chart-box svg {
+            width: 100%;
             height: auto;
             display: block;
         }
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--dourado-principal) 0%, var(--dourado-escuro) 100%);
-            color: var(--branco);
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            padding: 16px 36px;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(200, 169, 107, 0.3);
-            transition: var(--transition-smooth);
-            text-align: center;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(200, 169, 107, 0.5);
-            background: linear-gradient(135deg, #d4b678 0%, var(--dourado-principal) 100%);
-        }
-
-        .btn-secondary {
-            display: inline-block;
-            background: transparent;
-            color: var(--branco);
-            border: 2px solid var(--dourado-principal);
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            padding: 14px 34px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            text-align: center;
-        }
-
-        .btn-secondary:hover {
-            background: var(--dourado-principal);
-            color: var(--branco);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(200, 169, 107, 0.3);
-        }
-
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-header .subtitle {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--dourado-escuro);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .section-header h2 {
-            font-size: 2.8rem;
-            color: var(--grafite);
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: var(--dourado-principal);
-            margin: 12px auto 0;
-            border-radius: 2px;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(245, 241, 232, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(231, 221, 205, 0.5);
-            transition: var(--transition-smooth);
-            padding: 15px 0;
-        }
-
-        header.scrolled {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            padding: 10px 0;
-        }
-
-        .nav-container {
+        .chart-legend {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: var(--font-title);
-            font-size: 2.2rem;
-            color: var(--grafite);
-            letter-spacing: 3px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .logo span {
-            color: var(--dourado-principal);
-
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        /* CONTAINER DA NAVBAR COM MAIOR LARGURA DE DISTRIBUIÇÃO */
-.nav-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 95%;
-    max-width: 1400px; /* Expande a largura máxima para permitir que os itens respirem */
-    margin: 0 auto;
-}
-
-/* LOGO COM DISTÂNCIA SEGURA DO MENU */
-.logo {
-    font-family: var(--font-title);
-    font-size: 2.2rem;
-    color: var(--grafite);
-    letter-spacing: 3px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-right: 40px; /* Afasta o logotipo de "INÍCIO" */
-}
-
-/* LINKS COM ESPAÇAMENTO AUMENTADO */
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px; /* Aumentado de 25px para 32px entre cada link */
-    margin-left: auto;
-}
-
-        .nav-links a {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--grafite);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0%;
-            height: 2px;
-            background: var(--dourado-principal);
-            transition: var(--transition-smooth);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .btn-nav {
-            padding: 10px 22px;
-            font-size: 0.85rem;
-        }
-
-        .mobile-toggle {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--grafite);
-            cursor: pointer;
-        }
-
-        /* HERO SECTION */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
-                        url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--branco);
-            padding: 120px 20px 80px;
-        }
-
-        .hero-content {
-            max-width: 850px;
-        }
-
-        .hero h1 {
-            font-size: 4.5rem;
-            color: var(--branco);
-            line-height: 1.1;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            font-weight: 300;
-            line-height: 1.8;
-            margin-bottom: 35px;
-            color: #f0f0f0;
-            max-width: 750px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
             flex-wrap: wrap;
-        }
-
-        /* ESPECIALIDADES */
-        .especialidades {
-            padding: 90px 0;
-            background-color: var(--branco);
-        }
-
-        .especialidades-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .card-especialidade {
-            background: var(--bege-claro);
-            padding: 35px 25px;
-            border-radius: 16px;
-            border: 1px solid var(--bege-medio);
-            transition: var(--transition-smooth);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .card-especialidade:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(200, 169, 107, 0.25);
-            border-color: var(--dourado-principal);
-            background: var(--branco);
-        }
-
-        .especialidade-icon {
-            width: 65px;
-            height: 65px;
-            background: var(--dourado-principal);
-            color: var(--branco);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 20px;
-            transition: var(--transition-smooth);
+            gap: 6px 16px;
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: var(--text-muted);
         }
 
-        .card-especialidade:hover .especialidade-icon {
-            background: var(--dourado-escuro);
-            transform: scale(1.05);
-        }
-
-        .card-especialidade h3 {
-            font-size: 1.5rem;
-            color: var(--grafite);
-            margin-bottom: 12px;
-        }
-
-        .card-especialidade p {
-            font-size: 0.9rem;
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .card-especialidade .btn-card {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--dourado-escuro);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .chart-legend span {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: var(--transition-smooth);
+            gap: 6px;
         }
 
-        .card-especialidade .btn-card:hover {
-            color: var(--dourado-principal);
+        .chart-legend i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .chart-legend b {
+            color: var(--text);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .accent {
+            color: var(--accent-text);
+        }
+
+        .shell-badge,
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
+            color: var(--accent-text);
+        }
+
+        /* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+        .shell-badge,
+        .eyebrow,
+        .badge {
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .shell-fade {
+                animation: shell-fade 400ms ease both;
+            }
+
+            @keyframes shell-fade {
+                from {
+                    opacity: 0;
+                    transform: translateY(6px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+        }
+
+        /* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
             gap: 12px;
         }
 
-        /* DIFERENCIAIS CENTRALIZADOS */
-        .diferenciais {
-            padding: 90px 0;
-            background-color: var(--bege-claro);
-        }
-
-        .diferenciais-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .card-diferencial {
-            background: var(--branco);
-            padding: 35px 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid var(--bege-medio);
-            transition: var(--transition-smooth);
-        }
-
-        .card-diferencial:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(200, 169, 107, 0.2);
-            border-color: var(--dourado-principal);
-        }
-
-        .card-icon {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 20px;
-            background: var(--bege-claro);
-            border-radius: 50%;
+        .stack {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--dourado-escuro);
-            font-size: 1.8rem;
-            transition: var(--transition-smooth);
+            flex-direction: column;
+            gap: var(--space);
         }
 
-        .card-diferencial:hover .card-icon {
-            background: var(--dourado-principal);
-            color: var(--branco);
+        .between {
+            justify-content: space-between;
         }
 
-        .card-diferencial h3 {
-            font-size: 1.4rem;
-            color: var(--grafite);
-            margin-bottom: 12px;
+        .grow {
+            flex: 1 1 0;
+            min-width: 0;
         }
 
-        .card-diferencial p {
-            font-size: 0.9rem;
-            color: #666;
-            line-height: 1.6;
-        }
-
-        /* SOBRE */
-        .sobre {
-            padding: 90px 0;
-            background-color: var(--branco);
-        }
-
-        .sobre-grid {
+        .cols-2,
+        .cols-3,
+        .cols-4,
+        .cols-5 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
+            gap: var(--space);
+            grid-template-columns: minmax(0, 1fr);
         }
 
-        .sobre-img-container {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        @media (min-width: 720px) {
+
+            .cols-2,
+            .cols-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .cols-5 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
-        .sobre-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 16px;
-            transition: var(--transition-smooth);
+        @media (min-width: 1000px) {
+            .cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
         }
 
-        .sobre-content span.subtitle {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--dourado-escuro);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            display: block;
+        @media (min-width: 1100px) {
+            .cols-5 {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        .gap-1 {
+            gap: 4px;
+        }
+
+        .gap-2 {
+            gap: 8px;
+        }
+
+        .gap-3 {
+            gap: 12px;
+        }
+
+        .gap-4 {
+            gap: 16px;
+        }
+
+        .gap-6 {
+            gap: 24px;
+        }
+
+        .m-0 {
+            margin: 0;
+        }
+
+        .mt-1 {
+            margin-top: 4px;
+        }
+
+        .mt-2 {
+            margin-top: 8px;
+        }
+
+        .mt-3 {
+            margin-top: 12px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .mt-6 {
+            margin-top: 24px;
+        }
+
+        .mb-1 {
+            margin-bottom: 4px;
+        }
+
+        .mb-2 {
             margin-bottom: 8px;
         }
 
-        .sobre-content h2 {
-            font-size: 2.8rem;
-            color: var(--grafite);
-            margin-bottom: 20px;
-            line-height: 1.1;
+        .mb-3 {
+            margin-bottom: 12px;
         }
 
-        .sobre-content p {
-            font-size: 0.95rem;
-            color: #555;
-            margin-bottom: 18px;
-            line-height: 1.7;
+        .mb-4 {
+            margin-bottom: 16px;
         }
 
-        .sobre-highlights {
-            margin: 25px 0 35px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .mb-6 {
+            margin-bottom: 24px;
         }
 
-        .sobre-highlights li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .p-2 {
+            padding: 8px;
+        }
+
+        .p-3 {
+            padding: 12px;
+        }
+
+        .p-4 {
+            padding: 16px;
+        }
+
+        .p-6 {
+            padding: 24px;
+        }
+
+        .text-xs {
+            font-size: 12px;
+        }
+
+        .text-sm {
+            font-size: 14px;
+        }
+
+        .text-base {
+            font-size: 16px;
+        }
+
+        .text-lg {
+            font-size: 18px;
+        }
+
+        .text-xl {
+            font-size: 20px;
+            line-height: 1.35;
+        }
+
+        .text-2xl {
+            font-size: 24px;
+            line-height: 1.25;
+        }
+
+        .text-3xl {
+            font-size: 30px;
+            line-height: 1.2;
+        }
+
+        .font-medium {
             font-weight: 500;
-            color: var(--grafite);
-            font-size: 0.95rem;
         }
 
-        .sobre-highlights li i {
-            color: var(--dourado-principal);
-            font-size: 1.1rem;
-        }
-
-        /* BENEFÍCIOS & COMBINAÇÕES */
-        .combina-cuidados {
-            padding: 90px 0;
-            background: linear-gradient(135deg, var(--bege-claro) 0%, var(--bege-medio) 100%);
-        }
-
-        .combina-wrapper {
-            background: var(--branco);
-            border-radius: 20px;
-            padding: 50px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.04);
-            border: 1px solid rgba(200, 169, 107, 0.2);
-        }
-
-        .combina-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            margin-top: 30px;
-        }
-
-        .combina-info h3 {
-            font-size: 1.8rem;
-            color: var(--grafite);
-            margin-bottom: 15px;
-        }
-
-        .combina-info p {
-            font-size: 0.95rem;
-            color: #555;
-            margin-bottom: 25px;
-        }
-
-        .tags-cuidados {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .tag {
-            background: var(--bege-claro);
-            color: var(--dourado-escuro);
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.85rem;
+        .font-semibold {
             font-weight: 600;
-            border: 1px solid var(--bege-medio);
         }
 
-        .beneficios-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+        .font-bold {
+            font-weight: 700;
         }
 
-        .beneficio-card {
-            background: var(--bege-claro);
-            padding: 20px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            transition: var(--transition-smooth);
+        .text-right {
+            text-align: right;
         }
 
-        .beneficio-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            background: var(--branco);
-            border: 1px solid var(--dourado-principal);
+        .text-center {
+            text-align: center;
         }
 
-        .beneficio-card i {
-            font-size: 1.5rem;
-            color: var(--dourado-principal);
-            background: var(--branco);
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .text-warning {
+            color: var(--warning);
+        }
+
+        /* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            accent-color: var(--accent);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            border: 1px solid transparent;
+            border-radius: calc(var(--radius) - 2px);
+            background: var(--accent);
+            color: var(--accent-contrast);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+        }
+
+        .btn:hover {
+            background: color-mix(in srgb, var(--accent) 86%, #000);
+        }
+
+        .btn:disabled,
+        .btn[aria-disabled="true"] {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .btn[data-variant="secondary"] {
+            background: color-mix(in srgb, var(--text) 8%, var(--surface));
+            color: var(--text);
+        }
+
+        .btn[data-variant="secondary"]:hover {
+            background: color-mix(in srgb, var(--text) 14%, var(--surface));
+        }
+
+        .btn[data-variant="outline"] {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn[data-variant="ghost"] {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn[data-variant="outline"]:hover,
+        .btn[data-variant="ghost"]:hover {
+            background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+        }
+
+        .btn[data-variant="destructive"] {
+            background: var(--danger);
+            color: var(--bg);
+        }
+
+        .btn[data-variant="destructive"]:hover {
+            background: color-mix(in srgb, var(--danger) 86%, var(--text));
+        }
+
+        .btn[data-variant="link"] {
+            height: auto;
+            padding: 0;
+            background: none;
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .btn[data-size="sm"] {
+            height: 30px;
+            padding: 0 10px;
+            font-size: 13px;
+        }
+
+        .btn[data-size="lg"] {
+            height: 42px;
+            padding: 0 20px;
+            font-size: 15px;
+        }
+
+        .btn[data-size="icon"] {
+            width: 36px;
+            padding: 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--accent-contrast);
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .badge[data-variant="secondary"] {
+            background: color-mix(in srgb, var(--text) 8%, var(--surface));
+            color: var(--text);
+        }
+
+        .badge[data-variant="outline"] {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .badge[data-variant="destructive"] {
+            background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+            color: var(--danger);
+        }
+
+        .alert {
+            display: grid;
+            gap: 4px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .alert h2,
+        .alert h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .alert p,
+        .alert section {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .alert[data-variant="destructive"] {
+            border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+            background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+            color: var(--danger);
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 20px 0;
+            border: 1px solid var(--border);
+            border-radius: calc(var(--radius) + 2px);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        .card>header,
+        .card>section,
+        .card>footer {
+            padding: 0 20px;
+        }
+
+        .card>header {
+            display: grid;
+            gap: 4px;
+        }
+
+        .card>header h2,
+        .card>header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .card>header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .card>footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input {
+            width: 100%;
+            min-height: 36px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: calc(var(--radius) - 2px);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        textarea.input {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .field [role="alert"] {
+            color: var(--danger);
+            font-size: 13px;
+        }
+
+        dialog.dialog {
+            width: min(520px, calc(100vw - 32px));
+            max-height: calc(100vh - 32px);
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: calc(var(--radius) + 4px);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        dialog.dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        dialog.dialog>div {
+            display: grid;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        dialog.dialog header {
+            display: grid;
+            gap: 4px;
+        }
+
+        dialog.dialog header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        dialog.dialog header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        dialog.dialog footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .tabs {
+            display: grid;
+            gap: 12px;
+        }
+
+        .tabs>[role="tablist"] {
+            display: inline-flex;
+            gap: 4px;
+            width: fit-content;
+            max-width: 100%;
+            padding: 4px;
+            overflow-x: auto;
+            border-radius: var(--radius);
+            background: color-mix(in srgb, var(--text) 6%, var(--surface));
+        }
+
+        .tabs [role="tab"] {
+            padding: 6px 12px;
+            border: 0;
+            border-radius: calc(var(--radius) - 4px);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .tabs [role="tab"][aria-selected="true"] {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        .tabs [role="tabpanel"][hidden] {
+            display: none;
+        }
+
+        .accordion>details {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .accordion>details>summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            font-weight: 500;
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .accordion>details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion>details>summary::after {
+            content: "+";
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .accordion>details[open]>summary::after {
+            content: "\2212";
+        }
+
+        .accordion>details> :not(summary) {
+            margin: 0 0 14px;
+            color: var(--text-muted);
+        }
+
+        .toaster {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+            width: min(360px, calc(100vw - 32px));
+            pointer-events: none;
+        }
+
+        .toaster .toast {
+            pointer-events: auto;
+            transition: opacity 200ms ease, transform 200ms ease;
+        }
+
+        .toaster .toast[aria-hidden="true"] {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .toaster .toast-content {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            font-size: 13px;
+        }
+
+        .toaster .toast-content h2 {
+            margin: 0 0 2px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .toaster .toast-content p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* skipUI building blocks. */
+        .skip-table-search {
+            max-width: 320px;
+            margin-bottom: 12px;
+        }
+
+        .skip-table-wrap {
+            overflow-x: auto;
+        }
+
+        table.shell-table th[data-sort] {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        table.shell-table th[aria-sort="ascending"]::after {
+            content: " \25B2";
+            font-size: 9px;
+        }
+
+        table.shell-table th[aria-sort="descending"]::after {
+            content: " \25BC";
+            font-size: 9px;
+        }
+
+        table.shell-table td.skip-table-empty {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .skip-pager {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .toaster .toast[data-type="success"] .toast-content {
+            border-left: 3px solid var(--success);
+        }
+
+        .toaster .toast[data-type="error"] .toast-content {
+            border-left: 3px solid var(--danger);
+        }
+    </style>
+    <script>
+        /* Skip artifact shell — fixed helpers served beside every artifact. */
+        (function () {
+            "use strict";
+
+            var fmt = {
+                num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+                brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+                pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+                compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+                brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+            };
+
+            // axisLabels formats the five y-axis ticks in the unit the chart declared
+            // (percent, BRL or plain numbers), compact so long values never clip, with
+            // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+            function axisLabels(format, ticks) {
+                function at(digits) {
+                    var opts = { notation: "compact", maximumFractionDigits: digits };
+                    if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+                    else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+                    var nf = new Intl.NumberFormat("pt-BR", opts);
+                    return ticks.map(function (t) { return nf.format(t); });
+                }
+                for (var digits = 0; digits < 2; digits++) {
+                    if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+                }
+                return at(2);
+            }
+
+            // yAxisPad formats the ticks and measures the left padding they need from
+            // the longest one; drawYAxis then draws the grid and the labels.
+            function yAxisPad(format, max) {
+                var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+                var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+                return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+            }
+            function drawYAxis(svg, axis, W, padR, padT, plotH) {
+                for (var g = 0; g <= 4; g++) {
+                    var gy = padT + plotH - (plotH * g) / 4;
+                    svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+                    var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+                    lbl.textContent = axis.labels[g];
+                    svg.appendChild(lbl);
+                }
+            }
+
+            // xLabelStep: show every k-th category label so labels never overlap, and
+            // always the last one (counted back from the end).
+            function xLabelStep(labels, step) {
+                var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+                return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+            }
+            function drawXLabel(svg, text, x, y, W, edgeGuard) {
+                var anchor = "middle";
+                var half = String(text).length * 3.2;
+                if (edgeGuard && x - half < 4) anchor = "start";
+                if (edgeGuard && x + half > W - 4) anchor = "end";
+                var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+                tx.textContent = text;
+                svg.appendChild(tx);
+            }
+            // categoryLines fits a bar's category name in its slot: one line, two lines
+            // split at a space, or cut with "…". A bar without its name can't be read, so
+            // categories are never skipped; null when the slot is too narrow for that.
+            function categoryLines(text, slot) {
+                var fit = Math.floor((slot - 6) / 6.4);
+                var s = String(text);
+                if (fit < 4) return null;
+                if (s.length <= fit) return [s];
+                var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+                var best = -1;
+                for (var i = 0; i < s.length; i++) {
+                    if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+                }
+                if (best < 0) return [cut(s)];
+                return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+            }
+            function legend(el, items) {
+                var box = document.createElement("div");
+                box.className = "chart-legend";
+                items.forEach(function (it) {
+                    var row = document.createElement("span");
+                    var dot = document.createElement("i");
+                    dot.style.background = it.color;
+                    row.appendChild(dot);
+                    row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+                    if (it.value) {
+                        var v = document.createElement("b");
+                        v.textContent = it.value;
+                        row.appendChild(v);
+                    }
+                    box.appendChild(row);
+                });
+                resolve(el).appendChild(box);
+            }
+            var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+            // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+            // A page's function may return nothing or throw: the chart prints its
+            // number instead of taking the rest of the page script down with it.
+            function coerceFormat(spec) {
+                if (typeof spec === "function") {
+                    return function (v) {
+                        try {
+                            var out = spec(v);
+                            return out == null ? "" : String(out);
+                        } catch (e) {
+                            return fmt.num(v);
+                        }
+                    };
+                }
+                if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+                return function (v) { return fmt.num(v); };
+            }
+
+            function accent() {
+                return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+            }
+            function mutedColor() {
+                return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+            }
+            function svgEl(tag, attrs) {
+                var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+                for (var k in attrs) el.setAttribute(k, attrs[k]);
+                return el;
+            }
+            function frame(el, w, h) {
+                var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+                el = resolve(el);
+                el.innerHTML = "";
+                el.appendChild(svg);
+                return svg;
+            }
+
+            // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+            // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+            // finite reads a chart value as a number, 0 when it is not one (NaN,
+            // Infinity, a stray string), so one bad value cannot blank the axis.
+            function finite(v) {
+                var n = +v;
+                return isFinite(n) ? n : 0;
+            }
+
+            function maxOf(values) {
+                var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+                return m > 0 ? m : 1;
+            }
+
+            // labelsFor pads or trims the category names to the n points drawn: pages
+            // pass labels and values of different lengths, and one throw here loses
+            // every section the page renders after the chart.
+            function labelsFor(cfg, n) {
+                var out = [];
+                for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+                return out;
+            }
+
+            // niceMax rounds the scale up so the four grid steps land on round values
+            // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+            function niceMax(max) {
+                var raw = max / 4;
+                var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+                var res = raw / mag;
+                var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+                var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+                return nice * mag * 4;
+            }
+
+            // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+            function bar(el, cfg) {
+                var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+                var max = niceMax(maxOf(cfg.values));
+                var axis = yAxisPad(cfg.format, max);
+                var svg = frame(el, W, H);
+                var n = cfg.values.length;
+                var labels = labelsFor(cfg, n);
+                var plotW = W - axis.padL - padR;
+                var step = plotW / n, bw = Math.min(step * 0.62, 64);
+                var names = labels.map(function (l) { return categoryLines(l, step); });
+                var named = names.every(Boolean);
+                if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+                var plotH = H - padT - padB;
+                var color = cfg.color || accent();
+                var f = coerceFormat(cfg.format);
+                var every = xLabelStep(labels, step);
+                drawYAxis(svg, axis, W, padR, padT, plotH);
+                cfg.values.forEach(function (v, i) {
+                    var bh = Math.max(0, (finite(v) / max) * plotH);
+                    var x = axis.padL + i * step + (step - bw) / 2;
+                    var y = padT + plotH - bh;
+                    var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+                    var t = svgEl("title", {});
+                    t.textContent = labels[i] + ": " + f(v);
+                    r.appendChild(t);
+                    svg.appendChild(r);
+                    if (named) {
+                        names[i].forEach(function (text, li) {
+                            drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+                        });
+                    } else if ((n - 1 - i) % every === 0) {
+                        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+                    }
+                });
+            }
+
+            // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+            // — one line, or several series on one scale with a legend under the chart.
+            function line(el, cfg) {
+                var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+                var series = cfg.series && cfg.series.length
+                    ? cfg.series
+                    : [{ label: "", values: cfg.values || [], color: cfg.color }];
+                var all = [];
+                series.forEach(function (s) { all = all.concat(s.values || []); });
+                var max = niceMax(maxOf(all));
+                var axis = yAxisPad(cfg.format, max);
+                var svg = frame(el, W, H);
+                var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+                var labels = labelsFor(cfg, n);
+                var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+                var f = coerceFormat(cfg.format);
+                drawYAxis(svg, axis, W, padR, padT, plotH);
+                var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+                var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+                labels.forEach(function (label, i) {
+                    if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+                });
+                var colors = series.map(function (s, si) {
+                    return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+                });
+                series.forEach(function (s, si) {
+                    var color = colors[si];
+                    var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+                    var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+                    svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+                    pts.forEach(function (p, i) {
+                        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+                        var t = svgEl("title", {});
+                        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+                        c.appendChild(t);
+                        svg.appendChild(c);
+                    });
+                });
+                if (series.length > 1) {
+                    legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+                }
+            }
+
+            // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+            // — donut with a short total in the centre (compact, in the declared unit)
+            // and, with legend: true, the labels and shares listed under it.
+            function donut(el, cfg) {
+                var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+                var svg = frame(el, W, H);
+                // At 100% of a wide container the donut outgrows the height pages give
+                // the box and spills over the next section: keep it at its own size.
+                svg.style.maxWidth = W + "px";
+                svg.style.margin = "0 auto";
+                var values = cfg.values.map(finite);
+                var labels = labelsFor(cfg, values.length);
+                var sum = values.reduce(function (a, b) { return a + b; }, 0);
+                var total = sum || 1;
+                var palette = cfg.colors || [accent()].concat(seriesPalette);
+                // The hover keeps the full value; the centre has room for a short one.
+                var full = coerceFormat(cfg.format);
+                var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+                var a0 = -Math.PI / 2;
+                values.forEach(function (v, i) {
+                    var a1 = a0 + (v / total) * Math.PI * 2;
+                    var large = a1 - a0 > Math.PI ? 1 : 0;
+                    var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+                        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+                        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+                        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+                    var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+                    var t = svgEl("title", {});
+                    t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+                    path.appendChild(t);
+                    svg.appendChild(path);
+                    a0 = a1;
+                });
+                // A share chart has no total worth printing: without its own centre text
+                // the caption alone takes the middle.
+                var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+                if (text) {
+                    var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+                    var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+                    center.textContent = text;
+                    svg.appendChild(center);
+                }
+                if (cfg.centerLabel) {
+                    var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+                    cap.textContent = cfg.centerLabel;
+                    svg.appendChild(cap);
+                }
+                if (cfg.legend) {
+                    legend(el, labels.map(function (label, i) {
+                        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+                    }));
+                }
+            }
+
+            // ---- Page building blocks: what dashboards and small systems kept
+            // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+            // dialogs, saved state and mock data. Every call is opt-in, so a page that
+            // brings its own versions keeps them.
+
+            function resolve(target) {
+                return typeof target === "string" ? document.querySelector(target) : target;
+            }
+
+            function node(tag, className, text) {
+                var el = document.createElement(tag);
+                if (className) el.className = className;
+                if (text != null) el.textContent = text;
+                return el;
+            }
+
+            function isNumberColumn(col) {
+                return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+            }
+
+            function cellText(col, row) {
+                var value = row[col.key];
+                if (value == null) return "";
+                return col.format ? coerceFormat(col.format)(value) : String(value);
+            }
+
+            function compareValues(a, b) {
+                if (typeof a === "number" && typeof b === "number") return a - b;
+                return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+            }
+
+            // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+            // table.shell-table with sortable headers, an optional search box and
+            // pager. A column is {key, label, format?, align?, sortable? (true),
+            // render?(value, row) returning a Node (data set as text); a returned string
+            // is written with innerHTML, so only for fixed markup with no data}. Plain
+            // values are always set as text.
+            // Returns {setRows, rows}.
+            function table(target, cfg) {
+                var root = resolve(target);
+                var cols = cfg.columns || [];
+                var pageSize = cfg.pageSize || 0;
+                var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+                root.innerHTML = "";
+                if (cfg.search) {
+                    var search = node("input", "input skip-table-search");
+                    search.type = "search";
+                    search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+                    search.setAttribute("aria-label", search.placeholder);
+                    search.addEventListener("input", function () {
+                        state.query = search.value.trim().toLowerCase();
+                        state.page = 0;
+                        draw();
+                    });
+                    root.appendChild(search);
+                }
+                var tableEl = node("table", "shell-table");
+                var headRow = node("tr");
+                var heads = cols.map(function (col) {
+                    var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+                    th.scope = "col";
+                    if (col.sortable !== false) {
+                        var toggle = function () {
+                            state.dir = state.key === col.key ? -state.dir : 1;
+                            state.key = col.key;
+                            draw();
+                        };
+                        th.setAttribute("data-sort", col.key);
+                        th.tabIndex = 0;
+                        th.addEventListener("click", toggle);
+                        th.addEventListener("keydown", function (e) {
+                            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+                        });
+                    }
+                    headRow.appendChild(th);
+                    return th;
+                });
+                var thead = node("thead");
+                var tbody = node("tbody");
+                var wrap = node("div", "skip-table-wrap");
+                var pager = node("div", "skip-pager");
+                thead.appendChild(headRow);
+                tableEl.appendChild(thead);
+                tableEl.appendChild(tbody);
+                wrap.appendChild(tableEl);
+                root.appendChild(wrap);
+                if (pageSize) root.appendChild(pager);
+
+                function visibleRows() {
+                    var rows = state.rows;
+                    if (state.query) {
+                        rows = rows.filter(function (row) {
+                            return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+                        });
+                    }
+                    if (state.key) {
+                        var key = state.key, dir = state.dir;
+                        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+                    }
+                    return rows;
+                }
+
+                function drawRow(row) {
+                    var tr = node("tr");
+                    cols.forEach(function (col) {
+                        var td = node("td", isNumberColumn(col) ? "num" : "");
+                        if (!col.render) {
+                            td.textContent = cellText(col, row);
+                        } else {
+                            var content = col.render(row[col.key], row);
+                            if (content instanceof Node) td.appendChild(content);
+                            else td.innerHTML = content == null ? "" : String(content);
+                        }
+                        tr.appendChild(td);
+                    });
+                    // The row stays a row (no role) and takes focus, so a keyboard reaches
+                    // the same action; keys pressed on a control inside a cell are its own.
+                    if (cfg.onRowClick) {
+                        tr.style.cursor = "pointer";
+                        tr.tabIndex = 0;
+                        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+                        tr.addEventListener("keydown", function (e) {
+                            if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+                            e.preventDefault();
+                            cfg.onRowClick(row);
+                        });
+                    }
+                    return tr;
+                }
+
+                function pagerButton(label, disabled, step) {
+                    var button = node("button", "btn", label);
+                    button.type = "button";
+                    button.setAttribute("data-variant", "outline");
+                    button.setAttribute("data-size", "sm");
+                    button.disabled = disabled;
+                    button.addEventListener("click", function () { state.page += step; draw(); });
+                    return button;
+                }
+
+                function draw() {
+                    var rows = visibleRows();
+                    heads.forEach(function (th, i) {
+                        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+                        else th.removeAttribute("aria-sort");
+                    });
+                    var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+                    state.page = Math.min(state.page, pages - 1);
+                    var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+                    tbody.innerHTML = "";
+                    if (!shown.length) {
+                        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+                        empty.colSpan = cols.length;
+                        tbody.appendChild(node("tr")).appendChild(empty);
+                    }
+                    shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+                    if (!pageSize) return;
+                    pager.innerHTML = "";
+                    var from = rows.length ? state.page * pageSize + 1 : 0;
+                    pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+                    var nav = node("div", "row gap-2");
+                    nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+                    nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+                    pager.appendChild(nav);
+                }
+
+                draw();
+                return {
+                    setRows: function (rows) { state.rows = rows.slice(); draw(); },
+                    rows: visibleRows
+                };
+            }
+
+            // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+            // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+            function kpis(target, items) {
+                var root = resolve(target);
+                root.innerHTML = "";
+                root.classList.add("shell-grid");
+                items.forEach(function (item) {
+                    var card = node("div", "panel kpi");
+                    card.appendChild(node("span", "kpi-label", item.label));
+                    // Large money values go compact ("R$ 27,5 mi"): the full amount does
+                    // not fit a KPI card at four per row.
+                    var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+                    card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+                    if (typeof item.delta === "number") {
+                        var up = item.delta >= 0;
+                        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+                    }
+                    if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+                    root.appendChild(card);
+                });
+            }
+
+            // badge(text, variant?) — a .badge node for table cells and lists;
+            // variant is "secondary" | "outline" | "destructive" (default: primary).
+            function badge(text, variant) {
+                var el = node("span", "badge", text);
+                if (variant) el.setAttribute("data-variant", variant);
+                return el;
+            }
+
+            // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+            // [role=tablist], each with aria-controls naming its [role=tabpanel].
+            function tabs(target) {
+                var root = resolve(target);
+                var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+                function select(chosen) {
+                    buttons.forEach(function (b) {
+                        var on = b === chosen;
+                        b.setAttribute("aria-selected", on ? "true" : "false");
+                        b.tabIndex = on ? 0 : -1;
+                        var panel = document.getElementById(b.getAttribute("aria-controls"));
+                        if (panel) panel.hidden = !on;
+                    });
+                }
+                buttons.forEach(function (b, i) {
+                    b.addEventListener("click", function () { select(b); });
+                    b.addEventListener("keydown", function (e) {
+                        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                        if (!step) return;
+                        var next = buttons[(i + step + buttons.length) % buttons.length];
+                        next.focus();
+                        select(next);
+                    });
+                });
+                select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+            }
+
+            // toast(message, {type?: "success" | "error", title?, duration?}) — a
+            // .toast in a shared .toaster at the bottom of the page.
+            function toast(message, opts) {
+                opts = opts || {};
+                var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+                var item = node("div", "toast");
+                item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+                item.setAttribute("aria-hidden", "true");
+                if (opts.type) item.setAttribute("data-type", opts.type);
+                var content = node("div", "toast-content");
+                var section = node("section");
+                if (opts.title) section.appendChild(node("h2", "", opts.title));
+                section.appendChild(node("p", "", message));
+                content.appendChild(section);
+                item.appendChild(content);
+                toaster.appendChild(item);
+                requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+                setTimeout(function () {
+                    item.setAttribute("aria-hidden", "true");
+                    setTimeout(function () { item.remove(); }, 400);
+                }, opts.duration || 3000);
+            }
+
+            // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+            // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+            // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+            document.addEventListener("click", function (e) {
+                var target = e.target;
+                if (!(target instanceof Element)) return;
+                var opener = target.closest("[data-dialog-open]");
+                if (opener) {
+                    var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+                    if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+                    return;
+                }
+                var closer = target.closest("[data-dialog-close]");
+                if (closer && closer.closest("dialog")) {
+                    closer.closest("dialog").close();
+                    return;
+                }
+                if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+            });
+
+            // store(key, fallback) — JSON state in localStorage that never throws (a
+            // private window or a full quota falls back to memory): {get, set, update}.
+            function store(key, fallback) {
+                var memory;
+                // Set while the last write did not reach localStorage: what is stored
+                // there is older than memory until a write goes through again.
+                var unsaved = false;
+                var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+                function get() {
+                    if (!unsaved) {
+                        try {
+                            var raw = localStorage.getItem(key);
+                            if (raw != null) return JSON.parse(raw);
+                        } catch (e) { /* storage unavailable: memory below */ }
+                    }
+                    return memory !== undefined ? memory : initial();
+                }
+                function set(value) {
+                    memory = value;
+                    try {
+                        localStorage.setItem(key, JSON.stringify(value));
+                        unsaved = false;
+                    } catch (e) {
+                        unsaved = true;
+                    }
+                    return value;
+                }
+                return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+            }
+
+            // mock — seeded random data, so a page asks for 90 days of numbers in one
+            // line instead of writing them out; the same seed gives the same data.
+            var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+                "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+            var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+                "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+            var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+            var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+                "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+                "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+            function createMock(seed) {
+                var state = seed >>> 0;
+                var names = 0;
+                function random() {
+                    state = (state + 0x6d2b79f5) >>> 0;
+                    var t = state;
+                    t = Math.imul(t ^ (t >>> 15), t | 1);
+                    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                }
+                function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+                function pick(list) { return list[Math.floor(random() * list.length)]; }
+                var mock = {
+                    seed: function (value) { state = value >>> 0; names = 0; return mock; },
+                    random: random,
+                    int: int,
+                    float: function (min, max, decimals) {
+                        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+                        return Math.round((min + random() * (max - min)) * factor) / factor;
+                    },
+                    pick: pick,
+                    chance: function (p) { return random() < p; },
+                    // There are 360 first/last pairs. A page that draws until the name is
+                    // new (do { … } while (used.has(name))) froze the tab past them, so
+                    // later draws widen the space: a second surname after 200 (6,480), a
+                    // middle initial after 4,000.
+                    name: function () {
+                        names++;
+                        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+                        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+                    },
+                    city: function () { return pick(CITIES); },
+                    // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+                    // moves by trend (fraction per step) plus up to ±noise of itself.
+                    series: function (n, opts) {
+                        opts = opts || {};
+                        var value = opts.start == null ? 100 : opts.start;
+                        var factor = Math.pow(10, opts.decimals || 0);
+                        var out = [];
+                        for (var i = 0; i < n; i++) {
+                            out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+                            value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+                        }
+                        return out;
+                    },
+                    // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+                    // (YYYY-MM-DD), oldest first, ending at end (default: today).
+                    dates: function (n, opts) {
+                        opts = opts || {};
+                        var end = opts.end ? new Date(opts.end) : new Date();
+                        var out = [];
+                        for (var i = n - 1; i >= 0; i--) {
+                            var d = new Date(end.getTime());
+                            if (opts.step === "month") d.setMonth(d.getMonth() - i);
+                            else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+                            out.push(d.toISOString().slice(0, 10));
+                        }
+                        return out;
+                    },
+                    // rows(n, spec) — n objects; each spec value is a function(i), a list
+                    // to pick from, or a constant.
+                    rows: function (n, spec) {
+                        var out = [];
+                        for (var i = 0; i < n; i++) {
+                            var row = {};
+                            for (var key in spec) {
+                                var value = spec[key];
+                                row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+                            }
+                            out.push(row);
+                        }
+                        return out;
+                    }
+                };
+                return mock;
+            }
+
+            window.skipShell = { fmt: fmt };
+            window.skipChart = { bar: bar, line: line, donut: donut };
+            window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+            window.skipStore = store;
+            window.skipMock = createMock(20261022);
+        })();
+
+    </script>
+    <style>
+        :root {
+            --accent: #8B5CF6;
+            --accent-text: #C4B5FD;
+            --accent-contrast: #100B1C;
+            --bg: #100B1C;
+            --surface: #100B1C;
+            --text: #F3EFFA;
+            --text-muted: #A79CC0;
+            --border: rgba(196, 181, 253, 0.16);
+        }
+
+        *,
+        *::before,
+        *::after {
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            -ms-hyphens: none;
+            text-wrap: pretty;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #100B1C;
+            color: #C9C0DC;
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Archivo', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            color: #F5F1FB;
+        }
+
+        h1 {
+            font-weight: 700;
+            line-height: 1.02;
+            font-size: clamp(2.1rem, 5.4vw, 3.8rem);
+        }
+
+        h2,
+        h3 {
+            line-height: 1.12;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        li,
+        a,
+        button,
+        span {
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: none;
+        }
+
+        .logo-svg {
+            display: block;
             flex-shrink: 0;
         }
 
-        /* DEPOIMENTOS */
-        .depoimentos {
-            padding: 90px 0;
-            background-color: var(--branco);
+        .logo-hero {
+            width: 56px;
+            height: 56px;
+            margin: 0 0 24px;
         }
 
-        .depoimentos-grid {
+        .logo-footer {
+            width: 20px;
+            height: 20px;
+            vertical-align: -5px;
+            margin-right: 6px;
+        }
+
+        :focus-visible {
+            outline: 2px solid #C4B5FD;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        .serif {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .fade {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .fade.visible {
+            opacity: 1;
+        }
+
+        /* Reading progress */
+
+
+        /* Header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .site-header {
+            background: #100B1C;
+            border-bottom: 1px solid rgba(196, 181, 253, 0.14);
+            box-shadow: none;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-name {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.035em;
+            color: #F3EFFA;
+        }
+
+        /* Buttons */
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            height: 46px;
+            padding: 0 22px;
+            border-radius: 3px;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            border: 1px solid #8B5CF6;
+            cursor: pointer;
+            box-shadow: none;
+            transition: background-color 150ms;
+            background: #8B5CF6;
+            color: #12091F;
+        }
+
+        .btn-cta:hover {
+            background: #A78BFA;
+        }
+
+        .btn-cta.small {
+            height: 40px;
+            padding: 0 16px;
+            font-size: 0.875rem;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            height: 46px;
+            padding: 0 22px;
+            border-radius: 3px;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            border: 1px solid rgba(196, 181, 253, 0.14);
+            color: #E8E2F5;
+            box-shadow: none;
+            background: transparent;
+            cursor: pointer;
+            transition: background-color 150ms;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(196, 181, 253, 0.06);
+        }
+
+        /* Layout */
+        section {
+            padding: 96px 24px;
+            border-top: 1px solid rgba(196, 181, 253, 0.14);
+        }
+
+        .wrap {
+            max-width: 680px;
+            margin: 0 0 0 max(0px, calc((100vw - 680px) / 2));
+        }
+
+        .eyebrow {
+            display: block;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #8E82A8;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: clamp(1.55rem, 2.9vw, 2.15rem);
+            margin: 0 0 12px;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            text-align: left;
+            color: #F5F1FB;
+        }
+
+        .section-sub {
+            color: #C9C0DC;
+            font-size: 16.5px;
+            max-width: 560px;
+            margin: 0 0 48px;
+        }
+
+        .muted {
+            color: #8E82A8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            padding-top: 140px;
+            border-top: 0;
+        }
+
+        .hero .wrap {
+            max-width: 620px;
+        }
+
+        .hero-grid {
+            display: block;
+            max-width: 620px;
+        }
+
+        .hero-art {
+            text-align: left;
+        }
+
+        .hero-art .logo-hero {
+            width: 56px;
+            height: 56px;
+            margin: 0 0 24px;
+        }
+
+        .hero-art p {
+            margin: 0;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            color: #8E82A8;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Archivo', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.1rem, 5.4vw, 3.8rem);
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            max-width: 18ch;
+            width: 100%;
+            margin: 0 0 20px;
+            text-align: left;
+            color: #F5F1FB;
+        }
+
+        .hero p.lead {
+            font-size: 16.5px;
+            color: #C9C0DC;
+            max-width: 560px;
+            margin: 0 0 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .hero-note {
+            margin: 24px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* About */
+        .about-grid {
+            display: block;
+        }
+
+        .about-text p {
+            font-size: 16.5px;
+            color: #C9C0DC;
+            margin: 0 0 16px;
+        }
+
+        .facts {
+            margin: 24px 0 0;
+            font-size: 15px;
+            color: #8E82A8;
+        }
+
+        /* Cards */
+        .card {
+            position: relative;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid rgba(196, 181, 253, 0.14);
+            border-radius: 0;
+            padding: 24px 0 0;
+            box-shadow: none;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #F5F1FB;
+        }
+
+        .card p {
+            margin: 0;
+            color: #C9C0DC;
+        }
+
+        .num {
+            display: inline-block;
+            font-family: 'Archivo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #8E82A8;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grid-4 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: 1fr;
+            gap: 0;
         }
 
-        .card-depoimento {
-            background: var(--bege-claro);
-            padding: 35px 30px;
-            border-radius: 16px;
-            border: 1px solid var(--bege-medio);
-            transition: var(--transition-smooth);
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .grid-4 .card,
+        .grid-2 .card {
+            padding: 28px 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            display: grid;
+            gap: 28px;
+            padding-left: 0;
+            list-style: none;
+            margin: 0;
+        }
+
+        .timeline::before {
+            display: none;
+        }
+
+        .step {
+            position: relative;
+            display: flex;
+            gap: 16px;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .step-num {
+            font-family: 'Archivo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #8E82A8;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .step h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #F5F1FB;
+        }
+
+        .step p {
+            margin: 4px 0 0;
+            color: #C9C0DC;
+            width: 100%;
+            padding-left: 31px;
+        }
+
+        /* Portfolio */
+        .mock-site {
+            height: 0;
+            margin-bottom: 0;
+            background: transparent;
+            border: 0;
+            display: none;
+        }
+
+        .work-item {
+            border-top: 1px solid rgba(196, 181, 253, 0.14);
+            padding: 28px 0;
+        }
+
+        .work-item h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #F5F1FB;
+        }
+
+        .work-item p {
+            margin: 0 0 14px;
+            color: #C9C0DC;
+        }
+
+        .work-link {
+            color: #C4B5FD;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+            transition: color 150ms;
+        }
+
+        .work-link:hover {
+            color: #F5F1FB;
+        }
+
+        .placeholder-card {
+            border: 0;
+            border-top: 1px dashed rgba(196, 181, 253, 0.14);
+            padding: 28px 0;
+            background: transparent;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .stars {
-            color: #FFD700;
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
-
-        .card-depoimento p {
-            font-size: 0.95rem;
-            color: #555;
-            font-style: italic;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .cliente-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-top: 1px solid var(--bege-medio);
-            padding-top: 15px;
-        }
-
-        .cliente-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: var(--dourado-principal);
-            color: var(--branco);
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        /* LOCALIZAÇÃO */
-        .localizacao {
-            padding: 90px 0;
-            background-color: var(--bege-claro);
-        }
-
-        .localizacao-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .info-item {
-            display: flex;
             align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 20px;
+            min-height: 180px;
         }
 
-        .info-item i {
-            font-size: 1.4rem;
-            color: var(--dourado-escuro);
-            margin-top: 3px;
-        }
-
-        .map-container {
-            width: 100%;
-            height: 400px;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border: 2px solid var(--bege-medio);
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* CTA FINAL */
-        .cta-final {
-            padding: 80px 0;
-            background: linear-gradient(135deg, var(--dourado-principal) 0%, var(--dourado-escuro) 100%);
-            color: var(--branco);
-            text-align: center;
-        }
-
-        .cta-final h2 {
-            font-size: 3.2rem;
-            color: var(--branco);
-            margin-bottom: 15px;
-        }
-
-        .cta-final p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto 35px;
-            font-weight: 300;
-        }
-
-        /* RODAPÉ */
-        footer {
-            background-color: var(--grafite);
-            color: var(--bege-claro);
-            padding: 70px 0 30px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 50px;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-icons a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.08);
-            color: var(--bege-claro);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .placeholder-card h3 {
             font-size: 1.2rem;
-            transition: var(--transition-smooth);
         }
 
-        .social-icons a:hover {
-            background: var(--dourado-principal);
-            color: var(--branco);
+        /* Price */
+        .price-box {
+            background: transparent;
+            border: 1px solid rgba(196, 181, 253, 0.14);
+            border-radius: 0;
+            padding: 40px 36px;
+            max-width: 640px;
+            margin: 0;
+            text-align: left;
+            box-shadow: none;
         }
 
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            font-size: 0.85rem;
-            color: #888;
+        .price-value {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.3rem, 5vw, 3rem);
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            margin: 8px 0;
+            color: #F5F1FB;
         }
 
-        /* BOTÃO FLUTUANTE WHATSAPP */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background-color: var(--whatsapp-green);
-            color: var(--branco);
-            border-radius: 50%;
+        .price-list {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0 28px;
+            display: grid;
+            gap: 10px;
+            color: #C9C0DC;
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 760px;
+            margin: 0;
+            display: grid;
+            gap: 0;
+        }
+
+        .faq-item {
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-q {
+            width: 100%;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-            z-index: 9999;
-            transition: var(--transition-smooth);
+            gap: 16px;
+            padding: 20px 0;
+            background: transparent;
+            border: 0;
+            color: #F3EFFA;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            font-size: 17px;
+            text-align: left;
+            cursor: pointer;
         }
 
-        .whatsapp-float:hover {
-            background-color: var(--whatsapp-green-hover);
-            transform: scale(1.1);
+        .faq-q:focus-visible {
+            outline: 2px solid #C4B5FD;
+            outline-offset: -2px;
         }
 
-        /* RESPONSIVIDADE */
-        @media (max-width: 1024px) {
-            .especialidades-grid, .diferenciais-grid {
+        .faq-icon {
+            width: 14px;
+            height: 14px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: "";
+            position: absolute;
+            background: #8E82A8;
+            left: 0;
+            top: 6px;
+            width: 14px;
+            height: 1px;
+        }
+
+        .faq-icon::after {
+            transform: rotate(90deg);
+            transition: transform 150ms;
+        }
+
+        .faq-item.open .faq-icon::after {
+            transform: rotate(0deg);
+        }
+
+        .faq-panel {
+            height: 0;
+            overflow: hidden;
+            transition: height 150ms;
+        }
+
+        .faq-panel-inner {
+            padding: 0 0 22px;
+            color: #C9C0DC;
+        }
+
+        /* Contact */
+        .contact-box {
+            max-width: 600px;
+            margin: 0;
+            text-align: left;
+        }
+
+        .channels {
+            display: flex;
+            justify-content: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            font-size: 14px;
+            color: #8E82A8;
+        }
+
+        .channel-link {
+            color: #C4B5FD;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+            transition: color 150ms;
+        }
+
+        .channel-link:hover {
+            color: #F5F1FB;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid rgba(196, 181, 253, 0.14);
+            padding: 32px 24px;
+            color: #8E82A8;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .site-footer {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .site-footer .logo-footer {
+            width: 18px;
+            height: 18px;
+            vertical-align: -4px;
+            margin-right: 8px;
+        }
+
+        @media (min-width: 720px) {
+            .grid-4 {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 0 40px;
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0 40px;
             }
         }
 
-        @media (max-width: 768px) {
-            .mobile-toggle {
-                display: block;
+        @media (max-width: 800px) {
+            section {
+                padding: 56px 20px;
             }
 
-            .nav-links {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bege-claro);
-                flex-direction: column;
-                padding: 25px 0;
-                gap: 20px;
-                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-                transition: var(--transition-smooth);
+            .price-box {
+                padding: 28px 22px;
             }
 
-            .nav-links.active {
-                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            .hero {
+                padding-top: 120px;
             }
 
-            .sobre-grid, .combina-grid, .localizacao-grid, .footer-grid, .especialidades-grid, .diferenciais-grid, .depoimentos-grid {
-                grid-template-columns: 1fr;
+            .hero h1 {
+                max-width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal,
+            .fade {
+                opacity: 1;
+                transform: none;
+            }
+
+            .btn-cta,
+            .btn-ghost,
+            .faq-q {
+                transition: none !important;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- HEADER -->
-    <header id="main-header">
-        <div class="container nav-container">
-            <a href="#" class="logo">CLAU <span>ESTÉTICA</span></a>
-            
-            <div class="mobile-toggle" id="mobile-toggle">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-
-            <nav class="nav-links" id="nav-links">
-                <a href="#inicio">Início</a>
-                <a href="#especialidades">Especialidades</a>
-                <a href="#diferenciais">Diferenciais</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#beneficios">Benefícios</a>
-                <a href="#depoimentos">Depoimentos</a>
-                <a href="#localizacao">Localização</a>
-                <a href="https://wa.me/5511961355909" target="_blank" rel="noopener noreferrer" class="btn-primary btn-nav">AGENDE AGORA</a>
-            </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#inicio" class="brand" aria-label="Davi, voltar ao topo">
+                <svg class="logo-svg" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M10 8h14a16 16 0 0 1 0 32H10z" fill="#C4B5FD" />
+                    <path d="M16 15h8a9 9 0 0 1 0 18h-8z" fill="#0F0A1E" />
+                    <path d="M19 21l10 5-4 1.5 2.5 5-2 1-2.5-5-3 2.5z" fill="#0F0A1E" />
+                    <circle cx="14" cy="11" r="1.6" fill="#FFFFFF" />
+                    <circle cx="19" cy="11" r="1.6" fill="#FFFFFF" />
+                    <circle cx="24" cy="11" r="1.6" fill="#8B5CF6" />
+                </svg>
+                <span class="brand-name">Davi</span>
+            </a>
+            <a href="#contato" class="btn-cta small">Falar comigo</a>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section id="inicio" class="hero">
-        <div class="hero-content reveal">
-            <h1>VOCÊ MERECE ESSE CUIDADO</h1>
-            <p>Na Clau Estética, cada tratamento é pensado para valorizar sua beleza natural, elevar sua autoestima e proporcionar momentos únicos de cuidado e bem-estar no coração da Ponte Rasa.</p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/5511961355909" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i> AGENDE AGORA
-                </a>
-                <a href="#especialidades" class="btn-secondary">NOSSAS ESPECIALIDADES</a>
-            </div>
-        </div>
-    </section>
+    <main>
 
-    <!-- ESPECIALIDADES -->
-    <section id="especialidades" class="especialidades">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="subtitle">Tratamentos Exclusivos</span>
-                <h2>NOSSAS ESPECIALIDADES</h2>
-            </div>
-
-            <div class="especialidades-grid">
-                <!-- 1. Limpeza de Pele -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-spa"></i>
-                        </div>
-                        <h3>Limpeza de Pele</h3>
-                        <p>Remoção profunda de impurezas e cravos, renovando a pele, desobstruindo os poros e devolvendo a luminosidade natural.</p>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1 id="heroTitle">Faço o site do seu negócio ficar pronto em uma semana.</h1>
+                    <p class="lead">Sou o Davi. Monto páginas simples, de uma só tela, com fotos, endereço, horário e um
+                        botão que abre o WhatsApp. Sem mensalidade e sem termo difícil.</p>
+                    <div class="hero-actions">
+                        <a href="https://wa.me/5511911932828?text=Oi%21%20Vi%20seu%20site%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                            class="btn-cta" target="_blank" rel="noopener noreferrer"
+                            aria-label="Quero um site: falar no WhatsApp">Quero um site</a>
+                        <a href="#portfolio" class="btn-ghost">Ver trabalhos</a>
                     </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Limpeza%20de%20Pele" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <p class="hero-note">Dois primeiros clientes pagam preço de lançamento.</p>
                 </div>
-
-                <!-- 2. Laserterapia -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <h3>Laserterapia</h3>
-                        <p>Tecnologia avançada para tratamento de manchas, rejuvenescimento celular, estímulo de regeneração e uniformização do tom da pele.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Laserterapia" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 3. Drenagem Linfática -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-droplet"></i>
-                        </div>
-                        <h3>Drenagem Linfática</h3>
-                        <p>Técnica suave que estimula o sistema linfático, reduz o inchaço, melhora a circulação e proporciona intensa sensação de leveza.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Drenagem%20Linf%C3%A1tica" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 4. Microagulhamento -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-circle-dot"></i>
-                        </div>
-                        <h3>Microagulhamento</h3>
-                        <p>Indução percutânea de colágeno para suavizar cicatrizes de acne, poros dilatados, linhas finas e melhorar a firmeza da pele.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Microagulhamento" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 5. SKINBOOSTER -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <h3>SKINBOOSTER</h3>
-                        <p>Hidratação injetável profunda que atua nas camadas internas da pele, repondo a água, suavizando linhas e devolvendo o viço jovem.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20SKINBOOSTER" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 6. Massagem Modeladora -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-hands-holding"></i>
-                        </div>
-                        <h3>Massagem Modeladora</h3>
-                        <p>Manobras firmes e rítmicas projetadas para atuar na gordura localizada, acentuar as curvas corporais e redefinir contornos.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Massagem%20Modeladora" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 7. Toxina Botulínica -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-face-smile"></i>
-                        </div>
-                        <h3>Toxina Botulínica</h3>
-                        <p>Prevenção e suavização de rugas de expressão na testa, pés de galinha e glabela, mantendo a jovialidade de forma leve e natural.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Toxina%20Botul%C3%ADnica" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 8. Preenchimento Labial -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-heart"></i>
-                        </div>
-                        <h3>Preenchimento Labial</h3>
-                        <p>Escultura e hidratação dos lábios com ácido hialurônico, definindo o contorno, repondo volume e garantindo harmonia facial.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Preenchimento%20Labial" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 9. Bioestimulador de Colágeno -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-gem"></i>
-                        </div>
-                        <h3>Bioestimulador de Colágeno</h3>
-                        <p>Tratamento de estética avançada que estimula o organismo a produzir seu próprio colágeno, combatendo a flacidez com efeito duradouro.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Bioestimulador%20de%20Col%C3%A1geno" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 10. Radiofrequência -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-wave-square"></i>
-                        </div>
-                        <h3>Radiofrequência</h3>
-                        <p>Tecnologia que gera calor nos tecidos profundos, estimulando a produção de colágeno e elastina, combatendo a flacidez e melhorando a firmeza da pele.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Radiofrequ%C3%AAncia" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 11. Depilação a Laser -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-bolt-lightning"></i>
-                        </div>
-                        <h3>Depilação a Laser</h3>
-                        <p>Eliminação progressiva e duradoura dos pelos indesejados com tecnologia segura, proporcionando uma pele lisinha, macia e livre de foliculite.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Depila%C3%A7%C3%A3o%20a%20Laser" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- 12. Ultrassom Microfocado e Macrofocado -->
-                <div class="card-especialidade reveal">
-                    <div>
-                        <div class="especialidade-icon">
-                            <i class="fa-solid fa-bullseye"></i>
-                        </div>
-                        <h3>Ultrassom Micro e Macrofocado</h3>
-                        <p>Tecnologia avançada de lifting sem cortes e remodelação corporal, atuando nas camadas profundas para focar na flacidez e gordura localizada.</p>
-                    </div>
-                    <a href="https://wa.me/5511961355909?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Ultrassom%20Microfocado%20e%20Macrofocado" target="_blank" rel="noopener noreferrer" class="btn-card">
-                        Saber Mais <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                <div class="hero-art">
+                    <svg class="logo-svg logo-hero" viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M10 8h14a16 16 0 0 1 0 32H10z" fill="#C4B5FD" />
+                        <path d="M16 15h8a9 9 0 0 1 0 18h-8z" fill="#100B1C" />
+                        <path d="M19 21l10 5-4 1.5 2.5 5-2 1-2.5-5-3 2.5z" fill="#100B1C" />
+                        <circle cx="14" cy="11" r="1.6" fill="#FFFFFF" />
+                        <circle cx="19" cy="11" r="1.6" fill="#FFFFFF" />
+                        <circle cx="24" cy="11" r="1.6" fill="#8B5CF6" />
+                    </svg>
+                    <p>Davi · sites para pequenos negócios</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- DIFERENCIAIS (3 CARDS CENTRALIZADOS) -->
-    <section id="diferenciais" class="diferenciais">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="subtitle">Por que nos escolher</span>
-                <h2>NOSSOS DIFERENCIAIS</h2>
-            </div>
-
-            <div class="diferenciais-grid">
-                <div class="card-diferencial reveal">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
+        <!-- SOBRE -->
+        <section id="sobre">
+            <div class="wrap about-grid">
+                <div class="reveal">
+                    <span class="eyebrow">Sobre</span>
+                    <h2 class="section-title">Quem faz</h2>
+                    <div class="about-text">
+                        <p>Aprendi a montar site fazendo os meus próprios projetos. Dois deles estão no ar: você pode
+                            ver na seção de trabalhos. Faço páginas que abrem rápido no celular e resolvem o básico sem
+                            complicação: mostrar o negócio, o endereço e um jeito fácil de falar com você no WhatsApp.
+                            Combino tudo por mensagem e entrego em até uma semana.</p>
                     </div>
-                    <h3>Atendimento Personalizado</h3>
-                    <p>Avaliação detalhada das necessidades da sua pele para criar um plano de tratamento único e altamente eficaz.</p>
                 </div>
-
-                <div class="card-diferencial reveal">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <h3>Protocolos Modernos</h3>
-                    <p>Utilizamos produtos de altíssima qualidade (linha BIOAGE) e as técnicas mais avançadas do mercado.</p>
-                </div>
-
-                <div class="card-diferencial reveal">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-gem"></i>
-                    </div>
-                    <h3>Resultados Reais</h3>
-                    <p>Tratamentos focados na transformação visível da pele, promovendo saúde, viço e rejuvenescimento natural.</p>
+                <div>
+                    <p class="facts">Entrega em 7 dias. Feito para celular. Sem mensalidade.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SOBRE A CLAU ESTÉTICA -->
-    <section id="sobre" class="sobre">
-        <div class="container">
-            <div class="sobre-grid">
-                <div class="sobre-img-container reveal">
-                    <img src="imagens/foto sobre mim.png" alt="Studio Clau Estética na Ponte Rasa">
+        <!-- SERVIÇOS -->
+        <section id="servicos">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="eyebrow">Serviços</span>
+                    <h2 class="section-title">O que eu faço</h2>
                 </div>
+                <div class="grid-4">
+                    <article class="card reveal">
+                        <span class="num" aria-hidden="true">01</span>
+                        <h3>Site de uma página</h3>
+                        <p>Apresentação do negócio, serviços, fotos e contato.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="num" aria-hidden="true">02</span>
+                        <h3>Ficha no Google</h3>
+                        <p>Endereço, horário e informações do negócio configurados.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="num" aria-hidden="true">03</span>
+                        <h3>Ajuste no celular</h3>
+                        <p>Tudo legível e clicável no telefone.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="num" aria-hidden="true">04</span>
+                        <h3>Mudanças depois</h3>
+                        <p>Trocar foto, texto ou preço quando precisar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                <div class="sobre-content reveal">
-                    <span class="subtitle">Conheça o Studio</span>
-                    <h2>SOBRE A CLAU ESTÉTICA</h2>
-                    <p>Com atendimento focado no bairro Ponte Rasa, Zona Leste de São Paulo, a <strong>Clau Estética</strong> oferece procedimentos estéticos faciais e corporais com excelência clínica.</p>
-                    <p>Com sólida qualificação técnica pós-graduada e formação continuada em procedimentos avançados (como toxina botulínica, bioestimuladores e preenchimento labial), nosso propósito é elevar sua autoestima preservando a harmonia e beleza natural.</p>
-                    
-                    <ul class="sobre-highlights">
-                        <li><i class="fa-solid fa-circle-check"></i> Especialista pós-graduada e qualificada</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Uso de dermocosméticos de alta performance (BIOAGE)</li>
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona">
+            <div class="wrap" style="max-width: 760px;">
+                <div class="reveal">
+                    <span class="eyebrow">Processo</span>
+                    <h2 class="section-title">Como funciona</h2>
+
+                </div>
+                <ol class="timeline">
+                    <li class="step reveal">
+                        <span class="step-num" aria-hidden="true">01</span>
+                        <div>
+                            <h3>Conversa</h3>
+                            <p>Você me conta do negócio e do que quer mostrar.</p>
+                        </div>
+                    </li>
+                    <li class="step reveal reveal-delay-1">
+                        <span class="step-num" aria-hidden="true">02</span>
+                        <div>
+                            <h3>Rascunho</h3>
+                            <p>Em até 2 dias mando como vai ficar.</p>
+                        </div>
+                    </li>
+                    <li class="step reveal reveal-delay-2">
+                        <span class="step-num" aria-hidden="true">03</span>
+                        <div>
+                            <h3>Ajustes</h3>
+                            <p>Você pede mudanças e eu corrijo.</p>
+                        </div>
+                    </li>
+                    <li class="step reveal reveal-delay-3">
+                        <span class="step-num" aria-hidden="true">04</span>
+                        <div>
+                            <h3>No ar</h3>
+                            <p>Publico, testo no celular e entrego o link.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- PORTFÓLIO -->
+        <section id="portfolio">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="eyebrow">Portfólio</span>
+                    <h2 class="section-title">Quem já confia</h2>
+                    <p class="section-sub">Sites reais que estão no ar e já resolvem o básico para quem os usa.</p>
+                </div>
+                <div>
+                    <article class="work-item reveal">
+                        <h3>Clau Estética</h3>
+                        <p>Site para estúdio de estética facial e corporal na Ponte Rasa, Zona Leste de São Paulo.
+                            Página com especialidades, sobre a profissional, depoimentos, endereço e agendamento pelo
+                            WhatsApp.</p>
+                        <a class="work-link" href="https://clauestetica.com.br/" target="_blank"
+                            rel="noopener noreferrer">Ver site →</a>
+                    </article>
+                    <article class="work-item reveal">
+                        <h3>Claudia Essenza</h3>
+                        <p>Catálogo de perfumes e cosméticos com produtos, tamanhos, aromas e preços visíveis. Cada item
+                            tem botão de pedido direto pelo WhatsApp.</p>
+                        <a class="work-link" href="https://www.claudiaessenza.com.br/" target="_blank"
+                            rel="noopener noreferrer">Ver site →</a>
+                    </article>
+                    <article class="card placeholder-card reveal">
+                        <h3>Seu negócio aqui</h3>
+                        <p style="margin-bottom: 24px;">Este espaço pode ser o do seu negócio.</p>
+                        <a href="#contato" class="btn-cta small">Quero esse espaço</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREÇO -->
+        <section id="preco">
+            <div class="wrap">
+                <div class="price-box reveal">
+                    <span class="eyebrow">Preço</span>
+                    <div class="price-value">a partir de R$ 300</div>
+                    <ul class="price-list">
+                        <li>Página única</li>
+                        <li>Entrega em até 7 dias</li>
+                        <li>Duas rodadas de ajuste inclusas</li>
+                        <li>Metade adiantada, metade na entrega</li>
                     </ul>
-
-                    <a href="https://wa.me/5511961355909" target="_blank" rel="noopener noreferrer" class="btn-primary">QUERO AGENDAR</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BENEFÍCIOS -->
-    <section id="beneficios" class="combina-cuidados">
-        <div class="container">
-            <div class="combina-wrapper reveal">
-                <div class="section-header" style="margin-bottom: 20px;">
-                    <span class="subtitle">Tratamentos Integrados</span>
-                    <h2>COMBINE CUIDADOS COM SUA PELE</h2>
-                </div>
-
-                <div class="combina-grid">
-                    <div class="combina-info">
-                        <h3>Potencialize seus resultados com protocolos combinados</h3>
-                        <p>A associação de procedimentos faciais e corporais (como Limpeza de Pele + SKINBOOSTER ou Toxina Botulínica + Bioestimulador) garante firmeza, hidratação profunda e renovação visível.</p>
-                        
-                        <div class="tags-cuidados">
-                            <span class="tag"><i class="fa-solid fa-check"></i> Limpeza de Pele</span>
-                            <span class="tag"><i class="fa-solid fa-check"></i> SKINBOOSTER</span>
-                            <span class="tag"><i class="fa-solid fa-check"></i> Toxina Botulínica</span>
-                            <span class="tag"><i class="fa-solid fa-check"></i> Bioestimulador</span>
-                            <span class="tag"><i class="fa-solid fa-check"></i> Microagulhamento</span>
-                        </div>
-                    </div>
-
-                    <div class="beneficios-list">
-                        <div class="beneficio-card">
-                            <i class="fa-solid fa-sun"></i>
-                            <div>
-                                <h4>Mais Luminosidade</h4>
-                            </div>
-                        </div>
-
-                        <div class="beneficio-card">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                            <div>
-                                <h4>Pele Saudável</h4>
-                            </div>
-                        </div>
-
-                        <div class="beneficio-card">
-                            <i class="fa-solid fa-chart-line"></i>
-                            <div>
-                                <h4>Resultados Potencializados</h4>
-                            </div>
-                        </div>
-
-                        <div class="beneficio-card">
-                            <i class="fa-solid fa-face-smile-beam"></i>
-                            <div>
-                                <h4>Autoestima Renovada</h4>
-                            </div>
-                        </div>
+                    <p class="muted" style="font-size: 0.95rem;">Os dois primeiros clientes pagam esse valor de
+                        lançamento. Depois o preço sobe conforme o portfólio cresce.</p>
+                    <div style="margin-top: 28px;">
+                        <a href="https://wa.me/5511911932828?text=Oi%21%20Vi%20seu%20site%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                            class="btn-cta" target="_blank" rel="noopener noreferrer"
+                            aria-label="Falar no WhatsApp sobre o plano de preço">Falar no WhatsApp</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- DEPOIMENTOS -->
-    <section id="depoimentos" class="depoimentos">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="subtitle">Prova Social</span>
-                <h2>O QUE DIZEM NOSSOS CLIENTES</h2>
-            </div>
-
-            <div class="depoimentos-grid">
-                <div class="card-depoimento reveal">
-                    <div>
-                        <div class="stars">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <p>"Fiz o preenchimento labial e a toxina botulínica e ficou super natural! O carinho e profissionalismo no atendimento me deixaram muito segura. Recomendo de olhos fechados!"</p>
-                    </div>
-                    <div class="cliente-info">
-                        <div class="cliente-avatar">M</div>
-                        <div class="cliente-detalhes">
-                            <h4>Mariana Silva</h4>
-                            <span>Cliente assídua</span>
-                        </div>
-                    </div>
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="eyebrow">Dúvidas</span>
+                    <h2 class="section-title">Perguntas frequentes</h2>
                 </div>
-
-                <div class="card-depoimento reveal">
-                    <div>
-                        <div class="stars">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <p>"Adoro o atendimento para drenagem e limpeza de pele. Muito prático receber esse cuidado com tanta higiene e qualidade no studio!"</p>
-                    </div>
-                    <div class="cliente-info">
-                        <div class="cliente-avatar">C</div>
-                        <div class="cliente-detalhes">
-                            <h4>Camila Oliveira</h4>
-                            <span>Cliente satisfeita</span>
+                <div class="faq reveal">
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+                            Preciso entender de tecnologia?
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+                            <div class="faq-panel-inner">Não. Você me conta sobre o negócio, manda as fotos e diz o que
+                                quer mostrar. Eu cuido do resto e explico em português simples.</div>
                         </div>
                     </div>
-                </div>
-
-                <div class="card-depoimento reveal">
-                    <div>
-                        <div class="stars">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+                            Em quanto tempo fica pronto?
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+                            <div class="faq-panel-inner">Normalmente em até 7 dias a partir da nossa conversa. O
+                                rascunho chega em até 2 dias depois que eu recebo as informações.</div>
                         </div>
-                        <p>"Fiz a sessão de SKINBOOSTER e bioestimulador. Minha pele mudou completamente, ganhou um viço e uma firmeza incrível. Excelente profissional na Zona Leste!"</p>
                     </div>
-                    <div class="cliente-info">
-                        <div class="cliente-avatar">F</div>
-                        <div class="cliente-detalhes">
-                            <h4>Fernanda Costa</h4>
-                            <span>Cliente satisfeita</span>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+                            E se eu quiser mudar algo depois?
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+                            <div class="faq-panel-inner">O pacote inclui duas rodadas de ajuste. Depois disso, trocar
+                                foto, texto ou preço continua possível, e o valor do que for feito fica combinado por
+                                escrito antes.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+                            Como funciona o pagamento?
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+                            <div class="faq-panel-inner">Metade é paga adiantada para começar e o restante na entrega.
+                                Tudo fica combinado por escrito na nossa conversa, sem contrato complicado.</div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- LOCALIZAÇÃO -->
-    <section id="localizacao" class="localizacao">
-        <div class="container">
-            <div class="localizacao-grid">
-                <div class="localizacao-info reveal">
-                    <span class="subtitle">Onde Estamos</span>
-                    <h2>ESTAMOS NA PONTE RASA</h2>
-                    
-                    <div class="info-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <h4>Atendimento Presencial</h4>
-                            <p>Rua Rosa Carlos da Costa, 221<br>Ponte Rasa - Zona Leste - São Paulo - SP</p>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <i class="fa-solid fa-clock"></i>
-                        <div>
-                            <h4>Horário de Atendimento</h4>
-                            <p>Atendimento exclusivo com horário previamente agendado.</p>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <div>
-                            <h4>Segurança & Conforto</h4>
-                            <p>Materiais estéreis, produtos certificados e biossegurança rigorosa.</p>
-                        </div>
-                    </div>
-
-                    <a href="https://maps.google.com/?q=Rua+Rosa+Carlos+da+Costa+221+Ponte+Rasa+Sao+Paulo" target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin-top: 15px;">
-                        <i class="fa-solid fa-route" style="margin-right: 8px;"></i> TRAÇAR ROTA
-                    </a>
-                </div>
-
-                <div class="map-container reveal">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14631.396590566378!2d-46.495000000000005!3d-23.518600000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5e32fa3d7a8d%3A0xc3fbf918cb4bf0c!2sPonte%20Rasa%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="cta-final">
-        <div class="container reveal">
-            <h2>É HORA DE CUIDAR DE VOCÊ</h2>
-            <p>Agende agora sua avaliação e descubra como a Clau Estética pode transformar sua rotina de cuidados e elevar sua autoestima.</p>
-            <a href="https://wa.me/5511961355909" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i> AGENDAR PELO WHATSAPP
-            </a>
-        </div>
-    </section>
-
-    <!-- RODAPÉ -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">CLAU <span>ESTÉTICA</span></a>
-                    <p>Especialista em estética avançada facial e corporal na Ponte Rasa, Zona Leste de São Paulo. Cuidado, bem-estar e autoestima para sua pele.</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="#inicio">Início</a></li>
-                        <li><a href="#especialidades">Especialidades</a></li>
-                        <li><a href="#diferenciais">Diferenciais</a></li>
-                        <li><a href="#sobre">Sobre</a></li>
-                        <li><a href="#beneficios">Benefícios</a></li>
-                        <li><a href="#depoimentos">Depoimentos</a></li>
-                        <li><a href="#localizacao">Localização</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-social">
-                    <h4>Redes Sociais</h4>
-                    <div class="social-icons">
-                        <a href="https://www.instagram.com/claucia.estetica?igsh=ejN3dTF4ajc0eWdt" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://wa.me/5511961355909" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <!-- CONTATO -->
+        <section id="contato">
+            <div class="wrap">
+                <div class="contact-box reveal">
+                    <span class="eyebrow">Contato</span>
+                    <h2 class="section-title">Vamos conversar</h2>
+                    <p class="section-sub">Me conta o nome do seu negócio e o que você quer mostrar. Respondo no mesmo
+                        dia.</p>
+                    <a href="https://wa.me/5511911932828?text=Oi%21%20Vi%20seu%20site%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                        class="btn-cta" style="padding: 16px 32px; font-size: 1.05rem;" target="_blank"
+                        rel="noopener noreferrer" aria-label="Falar no WhatsApp com o Davi">Falar no WhatsApp</a>
+                    <div class="channels">
+                        <span><a class="channel-link"
+                                href="https://wa.me/5511911932828?text=Oi%21%20Vi%20seu%20site%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                                target="_blank" rel="noopener noreferrer" aria-label="WhatsApp do Davi">WhatsApp</a> ·
+                            Instagram</span>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 CLAU ESTÉTICA. Todos os direitos reservados.</p>
-            </div>
-        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span><svg class="logo-svg logo-footer" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M10 8h14a16 16 0 0 1 0 32H10z" fill="#C4B5FD" />
+                <path d="M16 15h8a9 9 0 0 1 0 18h-8z" fill="#100B1C" />
+                <path d="M19 21l10 5-4 1.5 2.5 5-2 1-2.5-5-3 2.5z" fill="#100B1C" />
+                <circle cx="14" cy="11" r="1.6" fill="#FFFFFF" />
+                <circle cx="19" cy="11" r="1.6" fill="#FFFFFF" />
+                <circle cx="24" cy="11" r="1.6" fill="#8B5CF6" />
+            </svg>Davi · sites para pequenos negócios · <span id="year"></span></span>
     </footer>
 
-    <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <a href="https://wa.me/5511961355909" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Fale pelo WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <!-- JAVASCRIPT VANILLA -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const header = document.getElementById('main-header');
-            window.addEventListener('scroll', function() {
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
+        document.addEventListener("DOMContentLoaded", function () {
+            // Year
+            document.getElementById("year").textContent = new Date().getFullYear();
 
-            const mobileToggle = document.getElementById('mobile-toggle');
-            const navLinks = document.getElementById('nav-links');
 
-            mobileToggle.addEventListener('click', function() {
-                navLinks.classList.toggle('active');
-                const icon = mobileToggle.querySelector('i');
-                if (navLinks.classList.contains('active')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-xmark');
-                } else {
-                    icon.classList.remove('fa-xmark');
-                    icon.classList.add('fa-bars');
-                }
-            });
 
-            const links = navLinks.querySelectorAll('a');
-            links.forEach(link => {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (icon) {
-                        icon.classList.remove('fa-xmark');
-                        icon.classList.add('fa-bars');
+            // Reveal on scroll
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const revealEls = document.querySelectorAll(".reveal");
+            if (reduceMotion || !("IntersectionObserver" in window)) {
+                revealEls.forEach(function (el) { el.classList.add("visible"); });
+            } else {
+                const io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                revealEls.forEach(function (el) { io.observe(el); });
+            }
+
+            // FAQ accordion
+            document.querySelectorAll(".faq-item").forEach(function (item) {
+                const btn = item.querySelector(".faq-q");
+                const panel = item.querySelector(".faq-panel");
+                btn.addEventListener("click", function () {
+                    const isOpen = item.classList.contains("open");
+                    document.querySelectorAll(".faq-item.open").forEach(function (other) {
+                        if (other !== item) {
+                            other.classList.remove("open");
+                            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+                            other.querySelector(".faq-panel").style.height = "0px";
+                        }
+                    });
+                    if (isOpen) {
+                        item.classList.remove("open");
+                        btn.setAttribute("aria-expanded", "false");
+                        panel.style.height = panel.scrollHeight + "px";
+                        requestAnimationFrame(function () { panel.style.height = "0px"; });
+                    } else {
+                        item.classList.add("open");
+                        btn.setAttribute("aria-expanded", "true");
+                        panel.style.height = panel.scrollHeight + "px";
                     }
                 });
-            });
-
-            const reveals = document.querySelectorAll('.reveal');
-
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            reveals.forEach(reveal => {
-                observer.observe(reveal);
             });
         });
     </script>
 </body>
+
 </html>
